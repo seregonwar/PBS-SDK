@@ -20,7 +20,7 @@ v1–v4 keep their existing `api_version: 1` contract and remain valid.
   "version": "0.1.0",
   "description": "Checks the DLSS 5 NGX package and stores upscaling preferences.",
   "author": "Example Author",
-  "permissions": ["runtime.script", "api.host", "api.store", "api.ui", "api.file"],
+  "permissions": ["runtime.script", "api.host", "api.store", "api.ui", "api.file", "api.enhancement"],
   "runtime": {
     "language": "lua",
     "api": 2,
@@ -54,6 +54,7 @@ re-read; tampering with the stored manifest invalidates the plugin.
 | `api.store` | Persist up to 8 KiB (64 keys) of the plugin's own typed settings. |
 | `api.ui` | Build the plugin's own panel and show short bounded in-app messages. |
 | `api.file` | Probe one absolute file path: existence, regular-file status, size and optional SHA-256. |
+| `api.enhancement` | Configure the host's native DLSS 5 Neural Rendering pass from a closed parameter set. The plugin cannot name or load a library. |
 
 Every permission is a maximum request. The host stores grants separately, shows
 them individually, and re-checks them on every call. Revoking or disabling the

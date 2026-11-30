@@ -68,6 +68,27 @@ Permission `api.file`. The path must be absolute, at most 512 bytes, and must
 not be a symlink or non-regular file. Directories are never listed. `sha256` is
 returned only when requested and the file is at most 512 MiB.
 
+## Enhancement (DLSS 5)
+
+```lua
+local ok = pbs.enhancement.dlss5({
+  enabled = true,
+  style = 0,             -- 0..2
+  intensity = 1.0,       -- 0..2
+  local_tone = 1.0,      -- 0..2
+  local_structure = 1.0, -- 0..2
+  skin = -1.0,           -- -1..2
+})
+local state = pbs.enhancement.status()
+-- state = { available, active, style, intensity, local_tone, local_structure, skin, detail }
+```
+
+Permission `api.enhancement`. This is a closed configuration surface for the
+host's native DLSS 5 pass, not a native plugin loader: the runtime file is the
+one the user selects in the host's own Image quality page, and a plugin cannot
+name, replace or execute a library. Hosts without the hook return `false` /
+`available = false`.
+
 ## Panels
 
 ```lua
