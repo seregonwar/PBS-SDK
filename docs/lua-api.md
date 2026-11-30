@@ -78,16 +78,17 @@ local ok = pbs.enhancement.dlss5({
   local_tone = 1.0,      -- 0..2
   local_structure = 1.0, -- 0..2
   skin = -1.0,           -- -1..2
+  runtime = "C:\\Program Files\\NVIDIA Corporation\\DLSS\\nvngx_dlssnr.dll",
 })
 local state = pbs.enhancement.status()
 -- state = { available, active, style, intensity, local_tone, local_structure, skin, detail }
 ```
 
 Permission `api.enhancement`. This is a closed configuration surface for the
-host's native DLSS 5 pass, not a native plugin loader: the runtime file is the
-one the user selects in the host's own Image quality page, and a plugin cannot
-name, replace or execute a library. Hosts without the hook return `false` /
-`available = false`.
+host's native DLSS 5 pass. The optional `runtime` must be an absolute regular
+file named `nvngx_dlssnr.dll`; the host validates it and still owns the NGX
+session. It is not a general native-plugin loader. Hosts without the hook
+return `false` / `available = false`.
 
 ## Panels
 

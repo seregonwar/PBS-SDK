@@ -54,7 +54,7 @@ re-read; tampering with the stored manifest invalidates the plugin.
 | `api.store` | Persist up to 8 KiB (64 keys) of the plugin's own typed settings. |
 | `api.ui` | Build the plugin's own panel and show short bounded in-app messages. |
 | `api.file` | Probe one absolute file path: existence, regular-file status, size and optional SHA-256. |
-| `api.enhancement` | Configure the host's native DLSS 5 Neural Rendering pass from a closed parameter set. The plugin cannot name or load a library. |
+| `api.enhancement` | Configure the host's native DLSS 5 Neural Rendering pass from a closed parameter set and supply the verified `nvngx_dlssnr.dll` path. The host validates it; this is not general native-plugin loading. |
 
 Every permission is a maximum request. The host stores grants separately, shows
 them individually, and re-checks them on every call. Revoking or disabling the
