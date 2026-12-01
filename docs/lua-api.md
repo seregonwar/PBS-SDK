@@ -84,6 +84,11 @@ local state = pbs.enhancement.status()
 -- state = { available, active, style, intensity, local_tone, local_structure, skin, detail }
 ```
 
+Only `enabled` and `runtime` are required for the companion workflow. Tuning
+fields are optional: an omitted field keeps the value currently chosen in the
+host's Image quality page, so a plugin can enable the pass without resetting the
+user's look.
+
 Permission `api.enhancement`. This is a closed configuration surface for the
 host's native DLSS 5 pass. The optional `runtime` must be an absolute regular
 file named `nvngx_dlssnr.dll`; the host validates it and still owns the NGX
