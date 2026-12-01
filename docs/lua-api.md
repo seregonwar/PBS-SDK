@@ -90,9 +90,10 @@ file named `nvngx_dlssnr.dll`; the host validates it and still owns the NGX
 session. It is not a general native-plugin loader. Hosts without the hook
 return `false` / `available = false`. The pass is experimental on video: it
 expects motion vectors, depth and camera jitter from a game engine, so a
-compressed stream can show altered text/HUDs and ghosting on motion. It also
-requires Direct3D 11, while DLSS Frame Generation uses Vulkan; the two cannot
-run in the same session.
+compressed stream can show altered text/HUDs and ghosting on motion. On
+Direct3D 11 it runs natively; on Vulkan it uses an experimental Direct3D 11
+interop bridge, so DLSS Frame Generation can stay enabled at the cost of extra
+copies and CPU synchronization.
 
 ## Panels
 
